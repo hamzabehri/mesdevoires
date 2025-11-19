@@ -1,0 +1,53 @@
+body {font-family: sans-serif;}
+body {
+  margin: 0;
+  font-family: "Tajawal", sans-serif;
+  background: linear-gradient(135deg, #003f7d, #f7c52f);
+  color: #fff;
+}
+
+.container {
+  width: 90%;
+  max-width: 600px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn {
+  background: #005bbb;
+  padding: 14px;
+  width: 100%;
+  display: block;
+  margin: 10px 0;
+  text-align: center;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #004999;
+}
+
+input, select {
+  width: 95%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 10px;
+}
+
+.back {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #ffe;
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: center;
+}

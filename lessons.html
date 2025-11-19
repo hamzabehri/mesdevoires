@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الدروس</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+<h2 style="text-align:center;">الدروس</h2>
+
+<div class="container" id="contentList">تحميل...</div>
+
+<div class="back" onclick="history.back()">← رجوع</div>
+
+<script type="module">
+import { db } from "./firebase-init.js";
+import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js";
+
+const list = document.getElementById("contentList");
+list.innerHTML = "";
+
+const q = query(collection(db, "contents"), where("type", "==", "file"));
+const snap = await getDocs(q);
+
+snap.forEach(doc => {
+  const data = doc.data();
+
+  let item = document.createElement("a");
+  item.className = "btn";
+  item.href = data.url;
+  item.target = "_blank";
+  item.innerText = `${data.title} — ${data.subject} — ${data.year}`;
+
+  list.appendChild(item);
+});
+</script>
+
+</body>
+</html>

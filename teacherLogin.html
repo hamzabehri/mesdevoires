@@ -1,0 +1,31 @@
+<html><body>Teacher Login</body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="common.css">
+  <title>تسجيل المعلم</title>
+</head>
+<body>
+
+<h2 style="text-align:center;">دخول المعلم</h2>
+
+<div class="container">
+  <input id="email" placeholder="البريد">
+  <input id="pass" placeholder="كلمة السر" type="password">
+  <button class="btn" onclick="login()">دخول</button>
+</div>
+
+<script type="module">
+import { auth } from "./firebase-init.js";
+import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-auth.js";
+
+window.login = function () {
+  signInWithEmailAndPassword(auth, email.value, pass.value)
+  .then(() => location.href = "teacherDashboard.html")
+  .catch(err => alert(err.message));
+}
+</script>
+
+</body>
+</html>

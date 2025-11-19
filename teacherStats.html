@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إحصائيات المعلم</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+
+<h2 style="text-align:center;">📊 إحصائيات المنصة</h2>
+
+<div class="container" id="stats">
+  تحميل الإحصائيات...
+</div>
+
+<div class="back" onclick="history.back()">← رجوع</div>
+
+<script type="module">
+import { db } from "./firebase-init.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js";
+
+const box = document.getElementById("stats");
+
+const snap = await getDocs(collection(db, "contents"));
+
+let total = 0;
+let images = 0;
+let files = 0;
+
+let subjects = {};
+let years = {};
+
+snap.forEach(doc => {
+  const data = doc.data();
+  total++;
+
+  if (data.type === "image") images++;
+  else files++;
+
+  subjects[data.subject] = (subjects[data.subject] || 0) + 1;
+  years[data.year] = (years[data.year] || 0) + 1;
+});
+
+// استخراج الأكثر تكراراً
+const topSubject = Object.entries(subjects).sort((a,b)=>b[1]-a[1])[0];
+const topYear = Object.entries(years).sort((a,b)=>b[1]-a[1])[0];
+
+box.innerHTML = `
+  <h3>📁 عدد الملفات الإجمالي: ${total}</h3>
+  <h3>📝 عدد الدروس: ${files}</h3>
+  <h3>🖼 عدد الصور: ${images}</h3>
+  <h3>📘 أكثر مادة نشطة: ${topSubject ? topSubject[0] : "لا يوجد"}</h3>
+  <h3>🏫 أكثر سنة فيها محتوى: ${topYear ? topYear[0] : "لا يوجد"}</h3>
+`;
+</script>
+
+</body>
+</html>

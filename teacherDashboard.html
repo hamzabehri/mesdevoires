@@ -1,0 +1,57 @@
+<html><body>Teacher Dashboard</body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="common.css">
+  <title>لوحة المعلم</title>
+</head>
+<body>
+
+<h2 style="text-align:center;">لوحة المعلم</h2>
+
+<div class="container">
+<a class="btn" href="teacherStats.html">عرض الإحصائيات 📊</a>
+  <select id="year">
+    <option>السنة الأولى</option>
+    <option>السنة الثانية</option>
+    <option>السنة الثالثة</option>
+    <option>السنة الرابعة</option>
+    <option>السنة الخامسة</option>
+    <option>السنة السادسة</option>
+  </select>
+
+  <select id="subject">
+    <option>العربية</option>
+    <option>الفرنسية</option>
+    <option>الإنجليزية</option>
+    <option>الحساب</option>
+    <option>الإيقاظ العلمي</option>
+  </select>
+
+  <input type="text" id="title" placeholder="عنوان الملف">
+  <input type="file" id="file">
+
+  <button class="btn" onclick="uploadFile()">رفع الملف</button>
+
+</div>
+
+<script type="module">
+import { firebaseUpload } from "./firebase-init.js";
+
+window.uploadFile = async function () {
+  let f = document.getElementById("file").files[0];
+  if (!f) return alert("اختر ملفاً!");
+
+  await firebaseUpload(
+    f,
+    document.getElementById("subject").value,
+    document.getElementById("year").value,
+    document.getElementById("subject").value,
+    document.getElementById("title").value
+  );
+};
+</script>
+
+</body>
+</html>

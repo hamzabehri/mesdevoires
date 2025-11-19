@@ -1,0 +1,28 @@
+<html><body>Student Login</body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="common.css">
+  <title>تسجيل التلميذ</title>
+</head>
+<body>
+
+<h2 style="text-align:center;">أدخل اسمك</h2>
+
+<div class="container">
+  <input id="studentName" placeholder="اكتب اسمك">
+  <button class="btn" onclick="saveName()">دخول</button>
+</div>
+
+<script>
+function saveName() {
+  let name = document.getElementById("studentName").value;
+  if (!name) return alert("أدخل الاسم!");
+  localStorage.setItem("studentName", name);
+  location.href = "studentDashboard.html";
+}
+</script>
+
+</body>
+</html>
